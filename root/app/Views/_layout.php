@@ -223,6 +223,9 @@
             <!-- INBOX -->
             <li class="nav-heading"><span>Inbox</span></li>
             <li class="nav-item"><a class="nav-link <?= ('inbox' == $slug ? 'active' : '') ?>" href="<?= base_url('admin/inbox') ?>"><span class="nav-icon"><i class="bi bi-inbox"></i></span><span class="nav-text">Inbox</span></a></li>
+            <?php if (inDepartment(SUPPORT_DEPARTMENTS)) : // see App\Filters\DepartmentFilter ?>
+            <li class="nav-item"><a class="nav-link <?= ('support' == $slug ? 'active' : '') ?>" href="<?= base_url('admin/support') ?>"><span class="nav-icon"><i class="bi bi-life-preserver"></i></span><span class="nav-text">Support Tickets</span></a></li>
+            <?php endif; ?>
             <!-- TRAFFIC -->
             <li class="nav-heading"><span>Traffic</span></li>
             <li class="nav-item"><a class="nav-link <?= ('traffic-www' == $slug ? 'active' : '') ?>" href="<?= base_url('admin/traffic/www') ?>"><span class="nav-icon"><i class="bi bi-globe2"></i></span><span class="nav-text">Website</span></a></li>

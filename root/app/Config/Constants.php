@@ -111,3 +111,6 @@ define('ORG_CHART_DEPARTMENTS', ['EXE', 'HRD']);
 // unblock them (the API checks the same list); only the Executive Office (MODERATION_REMOVE_DEPARTMENTS) removes for good
 define('MODERATION_DEPARTMENTS', ['EXE', 'CXD']);
 define('MODERATION_REMOVE_DEPARTMENTS', ['EXE']);
+// ... and that work the support queue, the tickets the businesses open in otternova_client (the API checks the same
+// list): the Executive Office and Client Experience see every ticket, Finance and Engineering those routed to them
+define('SUPPORT_DEPARTMENTS', ['EXE', 'CXD', 'FIN', 'ENG']);

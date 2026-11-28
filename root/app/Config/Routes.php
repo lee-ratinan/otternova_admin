@@ -167,6 +167,15 @@ $routes->group('admin/logs', ['filter' => ['auth', 'department:EXE,ENG']], stati
     $routes->post('activities', 'Logs::activitiesList');
 });
 
+// The support queue: the tickets the businesses open in otternova_client, by their public_id; SUPPORT_DEPARTMENTS only
+// (the API checks the same, and narrows Finance and Engineering to their own tickets); see App\Controllers\Support
+$routes->group('admin/support', ['filter' => ['auth', 'department:EXE,CXD,FIN,ENG']], static function($routes) {
+    $routes->get('/', 'Support::index');
+    $routes->post('/', 'Support::list');
+    $routes->get('view/(:segment)', 'Support::ticket/$1');
+    $routes->post('(reply|note|status|priority|assign|transfer)', 'Support::act/$1');
+});
+
 // The email log: staff of the Executive Office, Client Experience and Engineering only (EMAIL_LOG_DEPARTMENTS; the API checks the same)
 $routes->group('admin/logs', ['filter' => ['auth', 'department:EXE,CXD,ENG']], static function($routes) {
     // ?search=ann@example.com links to one address's emails; see App\Controllers\Logs
