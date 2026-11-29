@@ -220,6 +220,11 @@
             <li class="nav-item"><a class="nav-link <?= ('legal-versions' == $slug ? 'active' : '') ?>" href="<?= base_url('admin/legal/versions') ?>"><span class="nav-icon"><i class="bi bi-file-earmark-text"></i></span><span class="nav-text">Terms &amp; Privacy</span></a></li>
             <li class="nav-item"><a class="nav-link <?= ('legal-acceptances' == $slug ? 'active' : '') ?>" href="<?= base_url('admin/legal/acceptances') ?>"><span class="nav-icon"><i class="bi bi-check2-square"></i></span><span class="nav-text">Acceptances</span></a></li>
             <?php endif; ?>
+            <!-- ANNOUNCEMENTS -->
+            <?php if (inDepartment(ANNOUNCEMENT_DEPARTMENTS)) : // see App\Filters\DepartmentFilter ?>
+            <li class="nav-heading"><span>News</span></li>
+            <li class="nav-item"><a class="nav-link <?= ('announcements' == $slug ? 'active' : '') ?>" href="<?= base_url('admin/announcements') ?>"><span class="nav-icon"><i class="bi bi-megaphone"></i></span><span class="nav-text">Announcements</span></a></li>
+            <?php endif; ?>
             <!-- INBOX -->
             <li class="nav-heading"><span>Inbox</span></li>
             <li class="nav-item"><a class="nav-link <?= ('inbox' == $slug ? 'active' : '') ?>" href="<?= base_url('admin/inbox') ?>"><span class="nav-icon"><i class="bi bi-inbox"></i></span><span class="nav-text">Inbox</span></a></li>

@@ -202,6 +202,7 @@ class ClientBusinesses extends BaseController
             'stores'         => $tab('v1/staff/businesses/stores'),
             'history'        => $tab('v1/staff/businesses/moderation'),
             'reports'        => $tab('v1/staff/businesses/reports'),
+            'notes'          => $tab('v1/staff/businesses/notes'),
             'artifactConfig' => $this->artifactListConfig($slug),
         ]);
     }
@@ -321,6 +322,33 @@ class ClientBusinesses extends BaseController
             'message' => (string) ($body['message'] ?? 'Could not save. Please try again.'),
             'errors'  => (array) ($body['errors'] ?? []),
             'data'    => $body['data'] ?? null,
+        ]);
+    }
+
+    /**
+     * Add an internal note to a business: the form of the Internal Notes tab (message) forwarded to LINK_INTERNAL_API
+     * v1/staff/businesses/notes/add; any staff member. JSON { status, message, errors, data } with the API's status code
+     * @param string $slug
+     * @return ResponseInterface
+     */
+    public function addNote(string $slug): ResponseInterface
+    {
+        return $this->forward('v1/staff/businesses/notes/add', [
+            'business_slug' => $slug,
+            'message'       => trim((string) $this->request->getPost('message')),
+        ]);
+    }
+
+    /**
+     * Change an internal note (public_id, message): forwarded to LINK_INTERNAL_API v1/staff/businesses/notes/edit, which
+     * lets only the staff member who wrote it. JSON { status, message, errors, data } with the API's status code
+     * @return ResponseInterface
+     */
+    public function editNote(): ResponseInterface
+    {
+        return $this->forward('v1/staff/businesses/notes/edit', [
+            'public_id' => trim((string) $this->request->getPost('public_id')),
+            'message'   => trim((string) $this->request->getPost('message')),
         ]);
     }
 
@@ -487,6 +515,24 @@ class ClientBusinesses extends BaseController
             $payload[$field] = trim((string) $this->request->getPost($field));
         }
         [$code, $body] = $this->callApi('v1/staff/moderation/' . $action, $payload);
+
+        return $this->response->setStatusCode($code)->setJSON([
+            'status'  => (string) ($body['status'] ?? 'error'),
+            'message' => (string) ($body['message'] ?? 'Could not save. Please try again.'),
+            'errors'  => (array) ($body['errors'] ?? []),
+            'data'    => $body['data'] ?? null,
+        ]);
+    }
+
+    /**
+     * The API's answer to a form, as JSON with its status code
+     * @param string $endpoint
+     * @param array  $payload
+     * @return ResponseInterface
+     */
+    private function forward(string $endpoint, array $payload): ResponseInterface
+    {
+        [$code, $body] = $this->callApi($endpoint, $payload);
 
         return $this->response->setStatusCode($code)->setJSON([
             'status'  => (string) ($body['status'] ?? 'error'),

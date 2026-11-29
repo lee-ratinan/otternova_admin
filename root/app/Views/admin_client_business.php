@@ -8,6 +8,8 @@
  * @var array $stores         {rows, error}: rows from v1/staff/businesses/stores
  * @var array $history        {rows, error}: rows from v1/staff/businesses/moderation, newest first
  * @var array $reports        {rows, error}: rows from v1/staff/businesses/reports, the mart visitors' reports, newest first
+ * @var array $notes          {rows, error}: rows from v1/staff/businesses/notes, the staff's internal notes, newest first;
+ *                            is_mine on the ones the signed-in staff member wrote, the only ones they may edit
  * @var array $artifactConfig Table Builder configuration of the products and services
  */
 
@@ -144,6 +146,7 @@ if ([] !== $translations) {
 $staffRows   = (array) ($staff['rows'] ?? []);
 $historyRows = (array) ($history['rows'] ?? []);
 $reportRows  = (array) ($reports['rows'] ?? []);
+$noteRows    = (array) ($notes['rows'] ?? []);
 $openReports = count(array_filter($reportRows, static fn (array $r): bool => 'N' === ($r['report_status'] ?? '')));
 $canResolve  = inDepartment(MODERATION_DEPARTMENTS);
 $slugOf      = (string) ($b['business_slug'] ?? '');
@@ -170,6 +173,7 @@ $tabs = [
     'products' => ['Products & Services', 'bi-box-seam', null],
     'history'  => ['Moderation History', 'bi-clock-history', count($historyRows)],
     'reports'  => ['Reports', 'bi-flag', $openReports],
+    'notes'    => ['Internal Notes', 'bi-journal-text', count($noteRows)],
 ];
 ?>
 <?= $this->section('content') ?>
@@ -472,6 +476,63 @@ $tabs = [
                     </div>
                 </div>
             </div>
+
+            <div class="tab-pane fade" id="pane-notes" role="tabpanel" aria-labelledby="tab-notes">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Internal Notes</h5>
+                        <p class="text-secondary mb-0">Notes for the Otternova staff, newest first. Every staff member who can see this business reads them; the business never does.
+                            Only the staff member who wrote a note can edit it.</p>
+                    </div>
+                    <div class="card-body">
+                        <form id="noteAddForm" class="mb-4" novalidate>
+                            <?= csrf_field() ?>
+                            <div class="alert alert-danger d-none" data-note-error role="alert"></div>
+                            <label class="form-label" for="noteMessage">Add a note</label>
+                            <textarea class="form-control" id="noteMessage" name="message" rows="3" maxlength="5000" required placeholder="What the next staff member should know about this business"></textarea>
+                            <div class="invalid-feedback" data-error="message"></div>
+                            <button type="submit" class="btn btn-primary mt-2"><i class="bi bi-plus-lg me-1"></i>Add Note</button>
+                        </form>
+                        <?= $loadError($notes['error'] ?? null) ?>
+                        <?php if (null === ($notes['error'] ?? null) && [] === $noteRows): ?>
+                            <p class="text-secondary mb-0">No notes yet.</p>
+                        <?php endif ?>
+                        <div class="list-group" id="noteList">
+                            <?php foreach ($noteRows as $note):
+                                $noteId = (string) ($note['public_id'] ?? '');
+                                ?>
+                                <div class="list-group-item" data-note="<?= esc($noteId, 'attr') ?>">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div class="small text-secondary">
+                                            <strong class="text-body"><?= $text($note['created_by_name'] ?? null) ?></strong> · <?= B::time($note['created_at'] ?? null) ?>
+                                            <?php if (! empty($note['updated_at'])): ?>
+                                                · <span title="Edited by <?= esc((string) ($note['updated_by_name'] ?? ''), 'attr') ?>">edited <?= B::time($note['updated_at']) ?></span>
+                                            <?php endif ?>
+                                        </div>
+                                        <?php if (! empty($note['is_mine'])): ?>
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" data-note-edit="<?= esc($noteId, 'attr') ?>"><i class="bi bi-pencil me-1"></i>Edit</button>
+                                        <?php endif ?>
+                                    </div>
+                                    <div class="mt-2" data-note-body><?= $long($note['note_message'] ?? null) ?></div>
+                                    <?php if (! empty($note['is_mine'])): ?>
+                                        <form class="d-none mt-2" data-note-form novalidate>
+                                            <?= csrf_field() ?>
+                                            <input type="hidden" name="public_id" value="<?= esc($noteId, 'attr') ?>">
+                                            <div class="alert alert-danger d-none" data-note-error role="alert"></div>
+                                            <textarea class="form-control" name="message" rows="3" maxlength="5000" required><?= esc((string) ($note['note_message'] ?? '')) ?></textarea>
+                                            <div class="invalid-feedback" data-error="message"></div>
+                                            <div class="mt-2">
+                                                <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                                <button type="button" class="btn btn-sm btn-light" data-note-cancel>Cancel</button>
+                                            </div>
+                                        </form>
+                                    <?php endif ?>
+                                </div>
+                            <?php endforeach ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -541,6 +602,59 @@ $tabs = [
     });
 </script>
 <?php endif ?>
+<script>
+    // the internal notes: added and edited through the API, then the page reloads on the notes tab
+    document.addEventListener('DOMContentLoaded', function () { // jQuery loads after the content
+        const addUrl  = <?= json_encode(base_url('admin/clients/businesses/view/' . rawurlencode($slugOf) . '/notes')) ?>;
+        const editUrl = <?= json_encode(base_url('admin/clients/businesses/notes/edit')) ?>;
+        const send = function (form, url) {
+            const submit   = form.querySelector('[type="submit"]');
+            const errorBox = form.querySelector('[data-note-error]');
+            const field    = form.elements.message;
+            errorBox.classList.add('d-none');
+            field.classList.remove('is-invalid');
+            submit.disabled = true;
+            $.ajax({url: url, method: 'POST', data: $(form).serialize(), dataType: 'json'})
+                .done(function (body) {
+                    if (window.toastr) toastr.success(body.message);
+                    location.hash = 'notes';
+                    setTimeout(function () { location.reload(); }, 600);
+                })
+                .fail(function (xhr) {
+                    const body = xhr.responseJSON || {};
+                    if ((body.errors || {}).message) {
+                        field.classList.add('is-invalid');
+                        form.querySelector('[data-error="message"]').textContent = body.errors.message;
+                    } else {
+                        errorBox.textContent = body.message || 'Could not save. Please try again.';
+                        errorBox.classList.remove('d-none');
+                    }
+                })
+                .always(function () { submit.disabled = false; });
+        };
+        document.getElementById('noteAddForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            send(this, addUrl);
+        });
+        document.querySelectorAll('[data-note-form]').forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                send(form, editUrl);
+            });
+        });
+        const toggle = function (item, editing) {
+            item.querySelector('[data-note-body]').classList.toggle('d-none', editing);
+            item.querySelector('[data-note-form]').classList.toggle('d-none', !editing);
+            item.querySelector('[data-note-edit]').classList.toggle('d-none', editing);
+        };
+        document.addEventListener('click', function (event) {
+            const edit   = event.target.closest('[data-note-edit]');
+            const cancel = event.target.closest('[data-note-cancel]');
+            if (edit) toggle(edit.closest('[data-note]'), true);
+            if (cancel) toggle(cancel.closest('[data-note]'), false);
+        });
+    });
+</script>
 <?= view('admin_moderation_modal', ['businessSlug' => $slugOf]) ?>
 <?= lb_script($artifactConfig) ?>
 <script>

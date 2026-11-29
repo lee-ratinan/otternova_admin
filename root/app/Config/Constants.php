@@ -114,3 +114,6 @@ define('MODERATION_REMOVE_DEPARTMENTS', ['EXE']);
 // ... and that work the support queue, the tickets the businesses open in otternova_client (the API checks the same
 // list): the Executive Office and Client Experience see every ticket, Finance and Engineering those routed to them
 define('SUPPORT_DEPARTMENTS', ['EXE', 'CXD', 'FIN', 'ENG']);
+// ... and that write the announcements, the line at the top of the marketplace's own pages or the Client app (the
+// API checks the same list)
+define('ANNOUNCEMENT_DEPARTMENTS', ['EXE', 'CXD']);

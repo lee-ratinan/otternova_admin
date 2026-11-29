@@ -64,6 +64,9 @@ $routes->group('admin', ['filter' => 'auth'], static function($routes) {
     // its products and services, by their public_id
     $routes->post('clients/businesses/view/(:segment)/artifacts', 'ClientBusinesses::artifactsList/$1');
     $routes->get('clients/businesses/view/(:segment)/artifacts/(:segment)', 'ClientBusinesses::artifactView/$1/$2');
+    // the staff's internal notes on it: any staff member adds one; the API lets only the writer edit it
+    $routes->post('clients/businesses/view/(:segment)/notes', 'ClientBusinesses::addNote/$1');
+    $routes->post('clients/businesses/notes/edit', 'ClientBusinesses::editNote');
     // Settings Controller
     $routes->get('settings/languages', 'Settings::languages'); // complete
     $routes->get('settings/countries', 'Settings::countries'); // complete
@@ -158,6 +161,17 @@ $routes->group('admin/legal', ['filter' => ['auth', 'department:EXE,CXD']], stat
     $routes->get('versions/view/(:segment)', 'LegalDocuments::view/$1');
     $routes->get('acceptances', 'LegalDocuments::acceptances');
     $routes->post('acceptances', 'LegalDocuments::acceptancesList');
+});
+
+// The announcements shown at the top of the marketplace's own pages or the Client app: ANNOUNCEMENT_DEPARTMENTS only
+// (the API checks the same). An announcement is in the URL by its public_id; see App\Controllers\Announcements
+$routes->group('admin/announcements', ['filter' => ['auth', 'department:EXE,CXD']], static function($routes) {
+    $routes->get('/', 'Announcements::index');
+    $routes->post('/', 'Announcements::list');
+    $routes->get('create', 'Announcements::create');
+    $routes->get('view/(:segment)', 'Announcements::view/$1');
+    $routes->post('save', 'Announcements::save');
+    $routes->post('delete', 'Announcements::delete');
 });
 
 // The activity log: staff of the Executive Office and Engineering only (LOG_DEPARTMENTS; the API checks the same)
