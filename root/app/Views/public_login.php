@@ -1,5 +1,5 @@
 <?php $this->extend('_layout_public') ?>
-<?= $this->section('title') ?>Login<?php $this->endSection() ?>
+<?= $this->section('title') ?>Sign in<?php $this->endSection() ?>
 <?= $this->section('content') ?>
             <div class="fauth-card">
                 <div class="fauth-card-head">
