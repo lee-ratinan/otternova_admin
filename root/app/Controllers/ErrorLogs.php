@@ -22,7 +22,7 @@ class ErrorLogs extends BaseController
     ];
 
     /** A log file as CodeIgniter's FileHandler names it */
-    public const FILE_PATTERN = '/^log-(\d{4}-\d{2}-\d{2})\.log$/';
+    public const FILE_PATTERN = '/^(log-(\d{4}-\d{2}-\d{2})|billing-run|(notifications|promotions)-cleanup|tracker-(geoip|process|rollup))\.log$/';
 
     /** The first line of an entry: "ERROR - 2026-11-12 01:49:12 --> message"; the lines after it, up to the next, belong to it */
     private const ENTRY_PATTERN = '/^(EMERGENCY|ALERT|CRITICAL|ERROR|WARNING|NOTICE|INFO|DEBUG) - (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) --> ?(.*)$/';
