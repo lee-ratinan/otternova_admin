@@ -4,7 +4,7 @@
  * @var string $site
  * @var array $info label, env, icon
  * @var bool $readable Whether the folder in .env can be read
- * @var list<array{name: string, date: string, size: int, modified: string}> $files
+ * @var list<array{name: string, date: string, job: bool, size: int, modified: string}> $files Cron jobs' logs first
  */
 
 use App\Controllers\ClientBilling as B;
@@ -44,7 +44,7 @@ $this->extend('_layout');
                                         <tr>
                                             <td><a class="btn btn-sm btn-outline-primary" href="<?= esc($url, 'attr') ?>" title="View"><i class="bi bi-eye"></i></a></td>
                                             <td><code><?= esc($file['name']) ?></code></td>
-                                            <td class="text-nowrap"><?= esc($file['date']) ?></td>
+                                            <td class="text-nowrap"><?= $file['job'] ? '<span class="badge bg-secondary"><i class="bi bi-clock-history"></i> Cron job</span>' : esc($file['date']) ?></td>
                                             <td class="text-end text-nowrap"><?= esc(E::size($file['size'])) ?></td>
                                             <td class="text-nowrap"><?= B::time($file['modified']) ?></td>
                                             <td><a class="btn btn-sm btn-outline-secondary" href="<?= esc($url . '?download=1', 'attr') ?>" title="Download"><i class="bi bi-download"></i></a></td>

@@ -9,7 +9,8 @@ use CodeIgniter\HTTP\ResponseInterface;
  * The apps' error logs (CodeIgniter's writable/logs/log-YYYY-MM-DD.log), behind the auth and department:EXE,ENG
  * filters: pick an app, then one of its log files, then read its entries. Each app's folder comes from this app's
  * .env (ERROR_LOG_PATH_API, _ADMIN, _CLIENT, _MART); in Docker the other apps' folders are mounted read-only. Only
- * files named like CodeIgniter's logs, directly in that folder, are ever read. Every app logs in UTC.
+ * files named like CodeIgniter's logs or the API's cron job logs, directly in that folder, are ever read. Every app
+ * logs in UTC.
  */
 class ErrorLogs extends BaseController
 {
@@ -21,11 +22,23 @@ class ErrorLogs extends BaseController
         'mart'   => ['label' => 'Marketplace', 'env' => 'ERROR_LOG_PATH_MART', 'icon' => 'bi-bag-check'],
     ];
 
-    /** A log file as CodeIgniter's FileHandler names it */
+    /**
+     * A log file: CodeIgniter's daily log as its FileHandler names it (the date in group 2), or a cron job's own log as
+     * the API's WritesJobLog names it (the name in group 1)
+     */
     public const FILE_PATTERN = '/^(log-(\d{4}-\d{2}-\d{2})|billing-run|(notifications|promotions)-cleanup|tracker-(geoip|process|rollup))\.log$/';
 
     /** The first line of an entry: "ERROR - 2026-11-12 01:49:12 --> message"; the lines after it, up to the next, belong to it */
     private const ENTRY_PATTERN = '/^(EMERGENCY|ALERT|CRITICAL|ERROR|WARNING|NOTICE|INFO|DEBUG) - (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) --> ?(.*)$/';
+
+    /** The first line of a cron job's entry: "2026-12-05 08:00:03 UTC billing:run voided 0, ..."; it has no level */
+    private const JOB_ENTRY_PATTERN = '/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) UTC ?(.*)$/';
+
+    /**
+     * A cron job's failure, as its fail() words it: "billing:run failed: ...", "tracker:process failed after ..." or
+     * "tracker:rollup: --day must be ..."; not a count such as billing:run's "failed 0"
+     */
+    private const JOB_FAILURE_PATTERN = '/^[\w-]+:[\w-]+(:|\s(.*\s)?failed(:|\safter\b))/';
 
     /** The most of a file the page reads, from its end; a larger file is cut at the first entry within it */
     public const MAX_BYTES = 8 * 1024 * 1024;
@@ -56,7 +69,7 @@ class ErrorLogs extends BaseController
                 'readable'   => $dir !== null,
                 'count'      => count($files),
                 'size'       => array_sum(array_column($files, 'size')),
-                'latest'     => $files[0] ?? null,
+                'latest'     => array_values(array_filter($files, static fn (array $f): bool => ! $f['job']))[0] ?? null,
             ];
         }
 
@@ -136,7 +149,8 @@ class ErrorLogs extends BaseController
 
     /**
      * The entries of a log's text, oldest first, and whether text came before the first entry (a file read from the
-     * middle, or lines that are not CodeIgniter's)
+     * middle, or lines that are not a log's). A cron job's line has no level: it is an ERROR when it reports a failure,
+     * otherwise INFO.
      * @param string $text
      * @return array{list<array{level: string, time: string, message: string, details: string}>, bool}
      */
@@ -147,6 +161,9 @@ class ErrorLogs extends BaseController
         foreach (preg_split('/\r\n|\n|\r/', $text) as $line) {
             if (preg_match(self::ENTRY_PATTERN, $line, $m) === 1) {
                 $entries[] = ['level' => $m[1], 'time' => $m[2], 'message' => $m[3], 'details' => ''];
+            } elseif (preg_match(self::JOB_ENTRY_PATTERN, $line, $m) === 1) {
+                $level     = preg_match(self::JOB_FAILURE_PATTERN, $m[2]) === 1 ? 'ERROR' : 'INFO';
+                $entries[] = ['level' => $level, 'time' => $m[1], 'message' => $m[2], 'details' => ''];
             } elseif ($entries === []) {
                 $orphan = $orphan || trim($line) !== '';
             } else {
@@ -210,9 +227,9 @@ class ErrorLogs extends BaseController
     }
 
     /**
-     * The log files of a folder, newest first
+     * The log files of a folder: the cron jobs' logs by name, then the daily logs newest first
      * @param string $dir
-     * @return list<array{name: string, date: string, size: int, modified: string}>
+     * @return list<array{name: string, date: string, job: bool, size: int, modified: string}>
      */
     private function logFiles(string $dir): array
     {
@@ -220,10 +237,15 @@ class ErrorLogs extends BaseController
         foreach (scandir($dir) ?: [] as $name) {
             $path = $dir . DIRECTORY_SEPARATOR . $name;
             if (preg_match(self::FILE_PATTERN, $name, $m) === 1 && is_file($path)) {
-                $files[] = ['name' => $name, 'date' => $m[1], 'size' => (int) filesize($path), 'modified' => gmdate('Y-m-d H:i:s', (int) filemtime($path))];
+                $job     = ($m[2] ?? '') === '';
+                $files[] = ['name' => $name, 'date' => $job ? '' : $m[2], 'job' => $job, 'size' => (int) filesize($path), 'modified' => gmdate('Y-m-d H:i:s', (int) filemtime($path))];
             }
         }
-        usort($files, static fn (array $a, array $b): int => strcmp($b['name'], $a['name']));
+        usort($files, static fn (array $a, array $b): int => match (true) {
+            $a['job'] !== $b['job'] => $a['job'] ? -1 : 1,
+            $a['job']               => strcmp($a['name'], $b['name']),
+            default                 => strcmp($b['name'], $a['name']),
+        });
 
         return $files;
     }
