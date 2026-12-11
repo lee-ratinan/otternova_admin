@@ -4,6 +4,7 @@ namespace Config;
 
 use App\Filters\AuthFilter;
 use App\Filters\DepartmentFilter;
+use App\Filters\LiveFilter;
 use CodeIgniter\Config\Filters as BaseFilters;
 use CodeIgniter\Filters\Cors;
 use CodeIgniter\Filters\CSRF;
@@ -38,6 +39,7 @@ class Filters extends BaseFilters
         'performance'   => PerformanceMetrics::class,
         'auth'          => AuthFilter::class,
         'department'    => DepartmentFilter::class, // staff of the departments given only; after 'auth'
+        'live'          => LiveFilter::class, // the pages before sign-in: under construction while STATUS_LIVE is 0
     ];
 
     /**
