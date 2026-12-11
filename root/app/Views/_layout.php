@@ -231,6 +231,9 @@
             <?php if (inDepartment(SUPPORT_DEPARTMENTS)) : // see App\Filters\DepartmentFilter ?>
             <li class="nav-item"><a class="nav-link <?= ('support' == $slug ? 'active' : '') ?>" href="<?= base_url('admin/support') ?>"><span class="nav-icon"><i class="bi bi-life-preserver"></i></span><span class="nav-text">Support Tickets</span></a></li>
             <?php endif; ?>
+            <?php if (inDepartment(NOTIFY_ME_DEPARTMENTS)) : // the Executive Office and Client Experience only; see App\Filters\DepartmentFilter ?>
+            <li class="nav-item"><a class="nav-link <?= ('notify-me' == $slug ? 'active' : '') ?>" href="<?= base_url('admin/notify-me') ?>"><span class="nav-icon"><i class="bi bi-envelope-plus"></i></span><span class="nav-text">Notify Me</span></a></li>
+            <?php endif; ?>
             <!-- TRAFFIC -->
             <li class="nav-heading"><span>Traffic</span></li>
             <li class="nav-item"><a class="nav-link <?= ('traffic-www' == $slug ? 'active' : '') ?>" href="<?= base_url('admin/traffic/www') ?>"><span class="nav-icon"><i class="bi bi-globe2"></i></span><span class="nav-text">Website</span></a></li>

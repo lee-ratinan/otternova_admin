@@ -174,6 +174,12 @@ $routes->group('admin/announcements', ['filter' => ['auth', 'department:EXE,CXD'
     $routes->post('delete', 'Announcements::delete');
 });
 
+// Who asked on the website to be notified of something: NOTIFY_ME_DEPARTMENTS only (the API checks the same); see App\Controllers\NotifyMe
+$routes->group('admin/notify-me', ['filter' => ['auth', 'department:EXE,CXD']], static function($routes) {
+    $routes->get('/', 'NotifyMe::index');
+    $routes->post('/', 'NotifyMe::list');
+});
+
 // The activity log: staff of the Executive Office and Engineering only (LOG_DEPARTMENTS; the API checks the same)
 $routes->group('admin/logs', ['filter' => ['auth', 'department:EXE,ENG']], static function($routes) {
     // ?table=plan_master&id=12&search=PLUS links to one record's history; see App\Controllers\Logs
