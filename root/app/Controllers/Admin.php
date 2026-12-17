@@ -809,7 +809,7 @@ class Admin extends BaseController
             'extraForms' => [[
                 'form_id'   => 'profile-picture-form',
                 'title'     => 'Profile Picture',
-                'subtitle'  => 'A square image of at least 512 × 512 pixels works best',
+                'subtitle'  => 'Pick any photo, then crop it to a circle before it uploads',
                 'id_prefix' => 'picture-',
                 'id_field'  => 'id',
                 'id'        => (int) (session('user')['id'] ?? 0),
@@ -818,7 +818,8 @@ class Admin extends BaseController
                 'fields'    => [
                     ['name' => 'used-for', 'type' => 'hidden'],
                     ['name' => 'image-name', 'type' => 'hidden'],
-                    ['name' => 'image', 'type' => 'file', 'label' => 'Profile picture', 'rules' => 'required', 'preview' => '' === $avatar ? $fallback : avatarUrl($avatar),
+                    ['name' => 'image', 'type' => 'file', 'label' => 'Profile picture', 'rules' => 'required', 'crop' => 'profile-picture', 'crop_shape' => 'circle',
+                     'preview' => '' === $avatar ? $fallback : avatarUrl($avatar),
                      'stored' => '' !== $avatar, 'default_preview' => $fallback],
                 ],
             ], [
@@ -906,6 +907,25 @@ class Admin extends BaseController
             'url'       => '' === $url ? '' : avatarUrl($url),
             'csrf_hash' => csrf_hash(),
         ]);
+    }
+
+    /**
+     * GET admin/image-sizes: what the browser's image cropper must make for each upload (LINK_INTERNAL_API
+     * v1/staff/image-sizes), kept in the session as the sizes only change with a release
+     */
+    public function imageSizes(): ResponseInterface
+    {
+        $sizes = session('image_sizes');
+        if (! is_array($sizes)) {
+            [$code, $body] = $this->callApi('v1/staff/image-sizes', []);
+            if ($code !== 200 || ($body['status'] ?? '') !== 'success' || ! is_array($body['data'] ?? null)) {
+                return $this->response->setStatusCode($code === 200 ? 503 : $code)->setJSON(['success' => false, 'message' => $body['message'] ?? 'The image sizes could not be loaded. Please try again.']);
+            }
+            $sizes = $body['data'];
+            session()->set('image_sizes', $sizes);
+        }
+
+        return $this->response->setJSON(['success' => true, 'data' => $sizes]);
     }
 
     /**

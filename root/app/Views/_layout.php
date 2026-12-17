@@ -342,6 +342,7 @@
 <script src="<?= assets_url('vendor/sweetalert/sweetalert2.min.js') ?>"></script>
 <script src="<?= assets_url('themes/admin/js/theme.js') ?>"></script>
 <script src="<?= assets_url('themes/admin/js/main.js') ?>"></script>
+<?= $this->include('partials/image_cropper') ?>
 <script src="<?= assets_url('themes/admin/js/apps-sidebar-toggle.js') ?>"></script>
 <script src="<?= assets_url('themes/admin/js/notification-center.js') ?>"></script>
 <script>
