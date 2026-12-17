@@ -44,7 +44,8 @@
     <div class="header-left">
         <a href="<?= base_url('admin/dashboard') ?>" class="header-logo">
             <img class="img-logo" src="<?= assets_url('img/logo.webp') ?>" alt="<?= SITE_TITLE ?>">
-            <img class="text-logo" src="<?= assets_url('img/otternova-text-logo-black.webp') ?>" alt="<?= SITE_TITLE ?>">
+            <img class="text-logo text-logo-light" src="<?= assets_url('img/otternova-text-logo-black.webp') ?>" alt="<?= SITE_TITLE ?>">
+            <img class="text-logo text-logo-dark" src="<?= assets_url('img/otternova-text-logo-white.webp') ?>" alt="<?= SITE_TITLE ?>" style="display: none;">
             <span>admin</span>
         </a>
     </div>

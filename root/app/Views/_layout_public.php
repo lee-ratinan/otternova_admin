@@ -62,7 +62,7 @@
 <!-- Vendor JS Files -->
 <script src="<?= assets_url('vendor/bootstrap5.3.8/js/bootstrap.bundle.min.js') ?>"></script>
 <!-- Template Main JS Files -->
-<script src="<?= assets_url('themes/admin/js/theme.js') ?>"></script>
+<!-- theme.js is left out on purpose: public pages are always light, and the saved theme (localStorage) is untouched for after login -->
 <script src="<?= assets_url('themes/admin/js/main.js') ?>"></script>
 <?= $this->renderSection('script') ?>
 </body>
