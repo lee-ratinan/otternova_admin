@@ -30,8 +30,9 @@
 <div class="fauth fauth-split">
     <aside class="fauth-visual">
         <a href="<?= base_url() ?>" class="fauth-logo">
-            <img src="<?= assets_url('img/logo.webp') ?>" alt="<?= SITE_TITLE ?>" style="height:50px;">
-            <?= SITE_TITLE ?>
+            <img class="img-logo" src="<?= assets_url('img/logo.webp') ?>" alt="<?= SITE_TITLE ?>" style="height:50px;">
+            <img class="text-logo" src="<?= assets_url('img/otternova-text-logo-white.webp') ?>" alt="<?= SITE_TITLE ?>">
+            <span>admin</span>
         </a>
         <h2 class="fauth-visual-title">OtterNova Command Center</h2>
         <p class="fauth-visual-text">Own your work, be responsible, and break the leg!</p>

@@ -43,8 +43,9 @@
 <header class="header">
     <div class="header-left">
         <a href="<?= base_url('admin/dashboard') ?>" class="header-logo">
-            <img src="<?= assets_url('img/logo.webp') ?>" alt="<?= SITE_TITLE ?>">
-            <span><?= SITE_TITLE ?></span>
+            <img class="img-logo" src="<?= assets_url('img/logo.webp') ?>" alt="<?= SITE_TITLE ?>">
+            <img class="text-logo" src="<?= assets_url('img/otternova-text-logo-black.webp') ?>" alt="<?= SITE_TITLE ?>">
+            <span>admin</span>
         </a>
     </div>
     <button class="sidebar-toggle" title="Toggle Sidebar"><i class="bi bi-layout-sidebar-inset"></i></button>
