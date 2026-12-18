@@ -4,7 +4,7 @@
  * cropped, resized and encoded in the browser before it is uploaded. Included by the layout.
  */
 $cropperKeys = ['title', 'titleLogo', 'counter', 'zoom', 'zoomIn', 'zoomOut', 'rotateLeft', 'rotateRight', 'flip', 'cancel',
-    'use', 'preparing', 'savedSize', 'logoShape', 'shapeS', 'shapeW', 'blurry', 'tooSmall', 'logoTooSmall', 'unreadable',
+    'use', 'upload', 'preparing', 'savedSize', 'logoShape', 'shapeS', 'shapeW', 'blurry', 'tooSmall', 'logoTooSmall', 'unreadable',
     'failed', 'gifFirstFrame', 'circleHint', 'dragHint', 'logoHint', 'sizesFailed'];
 $cropperLabels = [];
 foreach ($cropperKeys as $cropperKey) {

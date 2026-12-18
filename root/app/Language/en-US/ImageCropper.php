@@ -12,6 +12,7 @@ return [
     'flip'          => 'Flip',
     'cancel'        => 'Cancel',
     'use'           => 'Use this image',
+    'upload'        => 'Upload',
     'preparing'     => 'Opening the image…',
     'savedSize'     => 'Saved at {0} × {1} pixels.',
     'logoShape'     => '{0}, saved at {1} × {2} pixels.',
