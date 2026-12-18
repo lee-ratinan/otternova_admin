@@ -64,9 +64,9 @@ if (! inDepartment(MODERATION_DEPARTMENTS)) {
         const texts = {
             approve: ['Approve', 'Approve %s: it meets the marketplace rules.', 'btn-success'],
             flag:    ['Flag', 'Flag %s: it stays on the marketplace, and the business is asked to fix it. Once they change it, it comes back for review.', 'btn-warning'],
-            block:   ['Block', 'Block %s: it is taken off the marketplace until it is unblocked. Orders placed already are honoured. Once the business changes it, it comes back for review.', 'btn-danger'],
+            block:   ['Block', 'Block %s: it is taken off the marketplace until it is unblocked. Orders placed already are honored. Once the business changes it, it comes back for review.', 'btn-danger'],
             unblock: ['Unblock', 'Unblock %s: it is approved and goes back to how it was before the block.', 'btn-primary'],
-            remove:  ['Remove for good', 'Remove %s for good: it is taken off the marketplace and can never be changed or brought back. Orders placed already are honoured.', 'btn-dark'],
+            remove:  ['Remove for good', 'Remove %s for good: it is taken off the marketplace and can never be changed or brought back. Orders placed already are honored.', 'btn-dark'],
         };
         const explained = ['flag', 'block', 'remove'];
         const modalEl   = document.getElementById('moderationModal');

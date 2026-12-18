@@ -77,7 +77,7 @@ $actions = array_filter([
                             <label class="col-sm-4 text-sm-end" for="messageCategory">Category</label>
                             <div class="col-sm-8">
                                 <select class="form-select form-select-sm" id="messageCategory" data-category>
-                                    <option value=""<?= $category === '' ? ' selected' : '' ?>>Not categorised</option>
+                                    <option value=""<?= $category === '' ? ' selected' : '' ?>>Not categorized</option>
                                     <?php foreach (Admin::MESSAGE_CATEGORIES as $code => $option): ?>
                                         <option value="<?= esc($code, 'attr') ?>" title="<?= esc($option['help'], 'attr') ?>"<?= $code === $category ? ' selected' : '' ?>><?= esc($option['label']) ?></option>
                                     <?php endforeach ?>

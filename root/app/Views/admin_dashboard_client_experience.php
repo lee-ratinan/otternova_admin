@@ -98,10 +98,10 @@ use App\Controllers\Admin;
                         </div>
                         <?php endforeach; ?>
                         <div class="fx-pulse-stat">
-                            <span class="fx-pulse-label">Not categorised yet</span>
+                            <span class="fx-pulse-label">Not categorized yet</span>
                             <span class="fx-pulse-value<?= (int) $categories['none'] > 0 ? ' text-warning' : '' ?>"><?= esc(number_format((int) $categories['none'])) ?></span>
                         </div>
-                        <p class="text-secondary small mb-0"><?= esc(number_format($categorised)) ?> of <?= esc(number_format($received)) ?> messages of the last <?= $days ?> days categorised</p>
+                        <p class="text-secondary small mb-0"><?= esc(number_format($categorised)) ?> of <?= esc(number_format($received)) ?> messages of the last <?= $days ?> days categorized</p>
                     </div>
                 </div>
             </div>
@@ -176,7 +176,7 @@ use App\Controllers\Admin;
                     </div>
                     <div class="card-body">
                         <div class="fx-pulse-stat">
-                            <span class="fx-pulse-label">Orders cancelled</span>
+                            <span class="fx-pulse-label">Orders canceled</span>
                             <span class="fx-pulse-value"><?= esc(number_format((int) $orders['cancelled'])) ?></span>
                         </div>
                         <?php foreach ($orders['top_reasons'] as $reason) : ?>
@@ -193,7 +193,7 @@ use App\Controllers\Admin;
                             <span class="fx-pulse-label">Failed payments</span>
                             <span class="fx-pulse-value<?= (int) $orders['failed_payments'] > 0 ? ' text-warning' : '' ?>"><?= esc(number_format((int) $orders['failed_payments'])) ?></span>
                         </div>
-                        <div class="fx-pulse-stat" title="Cancelled orders of any time that the business still owes money back on">
+                        <div class="fx-pulse-stat" title="Canceled orders of any time that the business still owes money back on">
                             <span class="fx-pulse-label">Refunds still owed</span>
                             <span class="fx-pulse-value<?= (int) $orders['refunds_owed'] > 0 ? ' text-danger' : '' ?>"><?= esc(number_format((int) $orders['refunds_owed'])) ?></span>
                         </div>

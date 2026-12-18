@@ -1394,7 +1394,7 @@ class Admin extends BaseController
             'filters'     => [
                 ['name' => 'status', 'type' => 'select', 'label' => 'Status', 'options' => array_map(static fn (array $b): string => $b['label'], self::MESSAGE_STATUSES)],
                 ['name' => 'category', 'type' => 'select', 'label' => 'Category',
-                    'options' => array_map(static fn (array $b): string => $b['label'], self::MESSAGE_CATEGORIES) + ['none' => 'Not categorised']],
+                    'options' => array_map(static fn (array $b): string => $b['label'], self::MESSAGE_CATEGORIES) + ['none' => 'Not categorized']],
             ],
             'order'       => [],
             'page_length' => 25,

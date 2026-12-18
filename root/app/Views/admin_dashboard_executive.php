@@ -138,7 +138,7 @@ $money = formatMoneyHtml(...);
                         </div>
                         <?php endforeach; ?>
                         <div class="d-flex gap-4 pt-2 border-top">
-                            <div><div class="text-secondary small">Cancelled, <?= $days ?> days</div><div class="fs-5<?= $executive['movements']['cancelled'] > 0 ? ' text-danger' : '' ?>"><?= esc(number_format((int) $executive['movements']['cancelled'])) ?></div></div>
+                            <div><div class="text-secondary small">Canceled, <?= $days ?> days</div><div class="fs-5<?= $executive['movements']['cancelled'] > 0 ? ' text-danger' : '' ?>"><?= esc(number_format((int) $executive['movements']['cancelled'])) ?></div></div>
                             <div><div class="text-secondary small">Plan changes scheduled</div><div class="fs-5"><?= esc(number_format((int) $executive['movements']['plan_changes'])) ?></div></div>
                         </div>
                     </div>

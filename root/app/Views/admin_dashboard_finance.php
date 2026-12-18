@@ -57,7 +57,7 @@ $cycles = ['M' => 'Monthly', 'Y' => 'Yearly'];
                             <span class="fx-pulse-value"><a href="<?= base_url('admin/clients/subscriptions') ?>"><?= esc(number_format((int) $finance['subscriptions']['renewals_due'])) ?></a></span>
                         </div>
                         <div class="fx-pulse-stat">
-                            <span class="fx-pulse-label">Cancelled this month</span>
+                            <span class="fx-pulse-label">Canceled this month</span>
                             <span class="fx-pulse-value"><a href="<?= base_url('admin/clients/subscriptions') ?>"><?= esc(number_format((int) $finance['subscriptions']['cancelled_this_month'])) ?></a></span>
                         </div>
                         <div class="fx-pulse-stat">

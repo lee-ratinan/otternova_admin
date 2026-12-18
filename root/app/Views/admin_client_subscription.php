@@ -23,7 +23,7 @@ $rows = [
     'Current period' => B::period($s['current_period_start'] ?? null, $s['current_period_end'] ?? null),
     'Next billing'  => B::time($s['next_billing_at'] ?? null),
 ];
-foreach (['cancel_requested_at' => 'Cancel requested', 'suspended_at' => 'Suspended', 'cancelled_at' => 'Cancelled', 'ended_at' => 'Ended'] as $field => $label) {
+foreach (['cancel_requested_at' => 'Cancel requested', 'suspended_at' => 'Suspended', 'cancelled_at' => 'Canceled', 'ended_at' => 'Ended'] as $field => $label) {
     if (! empty($s[$field])) {
         $rows[$label] = B::time($s[$field]);
     }

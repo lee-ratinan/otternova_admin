@@ -1,6 +1,6 @@
 <?php
 /**
- * The notification centre: every notification of the signed-in staff member, newest first; see
+ * The notification center: every notification of the signed-in staff member, newest first; see
  * App\Controllers\Notifications. Filled by assets > admin/js/notification-center.js, which the layout loads.
  */
 $this->extend('_layout');

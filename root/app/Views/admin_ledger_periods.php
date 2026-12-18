@@ -8,7 +8,7 @@
  * @var array<string, string> $snapshots report_type => title
  * @var bool                  $canReopen Whether this staff member is in the Executive Office
  * @var array|null            $posting   The billing's posting: pending (events waiting, with why) and last_posted_at
- * @var array|null            $notice    [bootstrap colour, message, details] after a close or reopen
+ * @var array|null            $notice    [bootstrap color, message, details] after a close or reopen
  * @var string|null           $error
  */
 $monthName = static fn (string $date): string => date('F Y', strtotime($date));

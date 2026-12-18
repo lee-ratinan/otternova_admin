@@ -19,7 +19,7 @@ class ClientBilling extends BaseController
         'P' => ['label' => 'Awaiting first payment', 'class' => 'bg-warning text-dark'],
         'A' => ['label' => 'Active', 'class' => 'bg-success'],
         'S' => ['label' => 'Suspended', 'class' => 'bg-danger'],
-        'C' => ['label' => 'Cancelled', 'class' => 'bg-secondary'],
+        'C' => ['label' => 'Canceled', 'class' => 'bg-secondary'],
         'X' => ['label' => 'Expired', 'class' => 'bg-secondary'],
     ];
     public const INVOICE_STATUSES = [
