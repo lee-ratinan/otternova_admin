@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $this->renderSection('title') ?> - <?= SITE_TITLE ?></title>
     <meta name="description" content="<?= META_DESCRIPTION ?>">
-    <meta name="keywords" content="<?= META_KEYWORDS ?>">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="<?= SITE_TITLE ?>">
+    <meta property="og:description" content="<?= META_DESCRIPTION ?>">
     <link href="<?= assets_url() ?>" rel="preconnect">
     <!-- Favicons -->
     <link href="<?= assets_url('img/logo.webp') ?>" rel="icon">
